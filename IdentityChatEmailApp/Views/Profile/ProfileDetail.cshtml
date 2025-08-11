@@ -1,0 +1,305 @@
+﻿@model List<Message>
+
+@{
+
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin Paneli</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon.png">
+    <link href="~/quixlab-master/css/style.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+
+    <div id="preloader">
+        <div class="loader">
+            <svg class="circular" viewBox="25 25 50 50">
+                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+            </svg>
+        </div>
+    </div>
+
+    <div id="main-wrapper">
+
+        <div class="nav-header">
+            <div class="brand-logo">
+                <a href="index.html">
+                    <b class="logo-abbr"><img src="images/logo.png" alt=""> </b>
+                    <span class="logo-compact"><img src="./images/logo-compact.png" alt=""></span>
+                    <span class="brand-title">
+                        <img src="images/logo-text.png" alt="">
+                    </span>
+                </a>
+            </div>
+        </div>
+        <!--**********************************
+            Sidebar start
+        ***********************************-->
+        <div class="nk-sidebar">
+            <div class="nk-nav-scroll">
+                <ul class="metismenu" id="menu">
+                    <li>
+                        <a href="/Profile/ProfileDetail/" aria-expanded="false">
+                            <i class="icon-user"></i><span class="nav-text">Profilim</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="has-arrow" href="javascript:void(0)" aria-expanded="false">
+                            <i class="icon-speedometer menu-icon"></i><span class="nav-text">Mesajlar</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li>
+                                <a class="d-flex justify-content-between align-items-center" href="/Message/Inbox">
+                                    <span><i class="fas fa-inbox"></i> Gelen Mesajlar</span>
+                                    <span class="badge bg-secondary">@ViewBag.InboxCount</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="d-flex justify-content-between align-items-center" href="/Message/SendBox">
+                                    <span><i class="fas fa-paper-plane"></i> Giden Mesajlar</span>
+                                    <span class="badge bg-secondary">@ViewBag.SentCount</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="d-flex align-items-center" href="/Message/CreateMessage">
+                                    <i class="icon-pencil me-2"></i><span>Mesaj Oluştur</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <a href="/Login/UserLogin" class="list-group-item border-0 p-r-0">
+                        <i class="fa fa-sign-in font-18 align-middle mr-2"></i>
+                        Giriş Yap
+                    </a>
+                    <a href="/Register/CreateUser" class="list-group-item border-0 p-r-0">
+                        <i class="fa fa-user-plus font-18 align-middle mr-2"></i>
+                        Kayıt Ol
+                    </a>
+
+                    <li>
+                        <form method="post" action="/Login/Logout" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-link nav-text" style="color: gray; padding-left: 20px;">
+                                <i class="icon-logout"></i> Çıkış Yap
+                            </button>
+                        </form>
+                    </li>
+
+
+
+
+                </ul>
+            </div>
+        </div>
+     
+        <div class="header">
+            <div class="header-content clearfix">
+
+                <div class="nav-control">
+                    <div class="hamburger">
+                        <span class="toggle-icon"><i class="icon-menu"></i></span>
+                    </div>
+                </div>
+                <div class="header-left">
+                </div>
+
+                <div class="header-right">
+                    <ul class="clearfix">
+                        <li class="icons dropdown">
+                            <a href="javascript:void(0)" data-toggle="dropdown">
+                                <i class="mdi mdi-email-outline"></i>
+                                <span class="badge gradient-1 badge-pill badge-primary">@ViewBag.unreadCount</span>
+                            </a>
+
+                            <div class="drop-down animated fadeIn dropdown-menu">
+
+                                <div class="dropdown-content-heading d-flex justify-content-between">
+                                    <span class="">@ViewBag.unreadCount New Messages</span>
+
+                                </div>
+                                <div class="dropdown-content-body">
+                                    <ul>
+                                        @foreach (var message in Model)
+                                        {
+                                            <li class="notification-unread">
+                                                <a href="javascript:void()">
+                                                    <img class="float-left mr-3 avatar-img" src="~/quixlab-master/images/profile/6.jpg" alt="">
+                                                    <div class="notification-content">
+                                                        <div class="notification-heading">@message.SenderEmail</div>
+                                                        <div class="notification-timestamp">@message.SendDate.ToShortDateString()</div>
+                                                        <div class="notification-text">@message.Subject</div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="icons dropdown">
+                            <a href="javascript:void(0)" data-toggle="dropdown">
+                                <i class="mdi mdi-bell-outline"></i>
+                                <span class="badge badge-pill gradient-2 badge-primary">3</span>
+                            </a>
+                            <div class="drop-down animated fadeIn dropdown-menu dropdown-notfication">
+                                <div class="dropdown-content-heading d-flex justify-content-between">
+                                    <span class="">2 New Notifications</span>
+
+                                </div>
+                                <div class="dropdown-content-body">
+                                    <ul>
+                                        <li>
+                                            <a href="javascript:void()">
+                                                <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="icon-present"></i></span>
+                                                <div class="notification-content">
+                                                    <h6 class="notification-heading">Events near you</h6>
+                                                    <span class="notification-text">Within next 5 days</span>
+                                                </div>
+                                            </a>
+                                        </li>
+
+                                    </ul>
+
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="icons dropdown">
+                            <div class="user-img c-pointer position-relative" data-toggle="dropdown">
+                                <span class="activity active"></span>
+                                <img src="~/quixlab-master/images/profile/profile1.png" height="40" width="40" alt="">
+                            </div>
+                            <div class="drop-down dropdown-profile   dropdown-menu">
+                                <div class="dropdown-content-body">
+                                    <ul>
+                                        <li>
+                                            <a href="/Profile/ProfileDetail/"><i class="icon-user"></i> <span>Profilim</span></a>
+                                        </li>
+                                        <li>
+                                            <a href="/Message/Inbox/"><i class="icon-envelope-open"></i> <span>Inbox</span> <div class="badge gradient-3 badge-pill badge-primary">3</div></a>
+                                        </li>
+
+                                        <hr class="my-2">
+                                        <li>
+                                            <a href="page-lock.html"><i class="icon-lock"></i> <span>Lock Screen</span></a>
+                                        </li>
+                                        <li><a href="page-login.html"><i class="icon-key"></i> <span>Çıkış Yap</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="container-fluid">
+                <div class="row">
+                    <!-- SOL: Profil Kartı -->
+                    <div class="col-lg-8 col-xl-9">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="media align-items-center mb-4">
+                                    <img class="mr-3" src="~/quixlab-master/images/profile/profile1.png" width="80" height="80" alt="">
+                                    <div class="media-body">
+                                        <h3 class="mb-0">@ViewBag.name @ViewBag.surname</h3>
+
+                                    </div>
+                                </div>
+
+
+                                <ul class="card-profile__info">
+                                    <li class="mb-1"><strong class="text-dark mr-4">Mobile</strong> <span>@ViewBag.phone</span></li>
+                                    <li class="mb-1"><strong class="text-dark mr-4">Email</strong> <span>@ViewBag.email</span></li>
+                                    <li class="mb-1"><strong class="text-dark mr-4">City</strong> <span>@ViewBag.city</span></li>
+                                </ul>
+
+                                <div class="col-12 text-center">
+                                    <a href="/Profile/UpdateProfile/" class="btn btn-danger px-5">Profili Güncelle</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SAĞ: Arama Sonuçları -->
+@*                     <div class="col-lg-8 col-xl-9">
+                        <!-- Arama Formu -->
+                        <div class="col-lg-8 col-xl-9 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4 class="card-title">Mesaj Arama</h4>
+                                </div>
+                                <div class="card-body">
+                                    <form asp-action="Inbox" asp-controller="Message" method="get" class="form-inline">
+                                        <div class="form-group mb-2 mr-2">
+                                            <input type="text" name="searchTerm" class="form-control" placeholder="Konu, içerik veya e-posta" />
+                                        </div>
+                                        <button type="submit" class="btn btn-primary mb-2">Ara</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Mesaj Arama Sonuçları</h4>
+                            </div>
+                            <div class="card-body">
+                                @if (Model != null && Model.Any())
+                                {
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>Konu</th>
+                                                    <th>Gönderen</th>
+                                                    <th>Tarih</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var message in Model)
+                                                {
+                                                    <tr>
+                                                        <td>@message.Subject</td>
+                                                        <td>@message.SenderEmail</td>
+                                                        <td>@message.SendDate.ToString("g")</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <p>Arama kriterlerine uygun mesaj bulunamadı.</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+ *@                </div>
+            </div>
+
+
+        </div>
+
+        <script src="~/quixlab-master/plugins/common/common.min.js"></script>
+        <script src="~/quixlab-master/js/custom.min.js"></script>
+        <script src="~/quixlab-master/js/settings.js"></script>
+        <script src="~/quixlab-master/js/gleek.js"></script>
+        <script src="~/quixlab-master/js/styleSwitcher.js"></script>
+
+</body>
+
+</html> 

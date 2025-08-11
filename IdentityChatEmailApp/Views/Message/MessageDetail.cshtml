@@ -1,0 +1,19 @@
+﻿@model IdentityChatEmailApp.Entities.Message
+@{
+    ViewData["Title"] = "MessageDetail";
+    Layout = "~/Views/Shared/_MessageLayout.cshtml";
+}
+
+<h2>Mesaj Detayı</h2>
+
+<div>
+    <p><strong>Gönderen:</strong> @Model.SenderEmail</p>
+    <p><strong>Alıcı:</strong> @Model.ReceiverEmail</p>
+    <p><strong>Konu:</strong> @Model.Subject</p>
+    <p><strong>Gönderim Tarihi:</strong> @Model.SendDate.ToString("g")</p>
+    <hr />
+    <p>@Model.MessageDetail</p>
+</div>
+
+<a href="@Url.Action("Inbox", "Message")" class="btn btn-secondary mt-3">Gelen Kutusuna Dön</a>
+<a href="@Url.Action("Sendbox", "Message")" class="btn btn-secondary mt-3">Giden Kutusuna Dön</a>

@@ -1,0 +1,63 @@
+﻿@model IdentityChatEmailApp.Models.UserProfileViewModel
+
+@{
+    ViewBag.Title = "Profil Güncelle";
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header bg-danger text-white">
+                        <h4 class="mb-0">Profil Güncelle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="UpdateProfile" method="post" class="form-horizontal">
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Ad</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="Name" class="form-control" value="@Model.Name" required />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Soyad</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="Surname" class="form-control" value="@Model.Surname" required />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Email</label>
+                                <div class="col-sm-9">
+                                    <input type="email" name="Email" class="form-control" value="@Model.Email" required />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Telefon</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="PhoneNumber" class="form-control" value="@Model.PhoneNumber" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Şehir</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="City" class="form-control" value="@Model.City" />
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-danger px-5">Kaydet</button>
+                                <a href="/Profile/ProfileDetail" class="btn btn-light ml-2">İptal</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

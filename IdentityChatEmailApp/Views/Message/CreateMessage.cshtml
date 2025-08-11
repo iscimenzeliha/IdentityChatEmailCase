@@ -1,0 +1,57 @@
+﻿@model IdentityChatEmailApp.Entities.Message
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Yeni Mesaj</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+<body style="background-color:#f8f9fa; padding:40px;">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg rounded">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4><i class="fas fa-envelope"></i> Yeni Mesaj Oluştur</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            <div class="mb-3">
+                                <label class="form-label"><i class="fas fa-user"></i> Alıcı Email</label>
+                                <input type="email" asp-for="ReceiverEmail" class="form-control" placeholder="ornek@eposta.com" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label"><i class="fas fa-heading"></i> Konu</label>
+                                <input type="text" asp-for="Subject" class="form-control" placeholder="Konu başlığı" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label"><i class="fas fa-comment-dots"></i> Mesaj Detayları</label>
+                                <textarea asp-for="MessageDetail" class="form-control" rows="5" placeholder="Mesajınızı buraya yazın..."></textarea>
+                            </div>
+
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-paper-plane"></i> Gönder
+                                </button>
+                            </div>
+                        </form>
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
